@@ -9,7 +9,7 @@ priority: "optional"
 maintainer: "Centreon <contact@centreon.com>"
 description: |
   This package contains Centreon Trap engine
-  Commit: @COMMIT_HASH@
+  Commit: ${COMMIT_HASH}
 vendor: "Centreon"
 homepage: "https://www.centreon.com"
 license: "Apache-2.0"
@@ -65,7 +65,7 @@ contents:
     dst: "/etc/logrotate.d/centreontrapd"
     type: config|noreplace
     file_info:
-      mode: 0400
+      mode: 0644
 
 scripts:
   postinstall: ./scripts/centreon-trap-postinstall.sh

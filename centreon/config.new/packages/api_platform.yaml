@@ -19,6 +19,7 @@ api_platform:
         App\MonitoringConfiguration\Domain\Exception\VaultPurgeFailedException: 502 # the change is committed, only the vault (an upstream dependency) failed
         App\MonitoringConfiguration\Domain\Exception\VaultWriteFailedException: 502 # nothing was saved, the vault (an upstream dependency) failed first
         App\Security\Domain\Exception\CredentialDisabledException: 401
+        App\Upgrade\Domain\Exception\MigrationSetBusyException: 409
 
     defaults:
         stateless: false # Cannot set it to "true" yet, because of the session login mecanism
@@ -27,6 +28,7 @@ api_platform:
         denormalization_context:
             collect_denormalization_errors: true
         pagination_client_items_per_page: true
+        pagination_maximum_items_per_page: !php/const App\Shared\Domain\Repository\Pagination::MAX_ITEMS_PER_PAGE # the default page size is resolved at runtime, see PaginationResolver
 
     mapping:
         paths:
